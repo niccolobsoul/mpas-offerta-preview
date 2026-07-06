@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Offerta MPAS — Anteprima</title>
+<style>
+  :root{
+    --bg:#E7EAE2; --surface:#F5F7F1; --ink:#1E241C; --muted:#566051;
+    --line:#D2D8CB; --accent:#2F4A38; --gold:#8E6F33;
+    --core-bg:#2F4A38; --core-ink:#EFF3EA; --core-muted:#B7C6B2; --core-line:rgba(239,243,234,.16);
+    --platino:#8E6F33; --core-gold:#D8B877;
+    --font-display:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+    --font-body:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --bg:#12160F; --surface:#1C221A; --ink:#E7ECE0; --muted:#98A38F;
+      --line:#2B3326; --accent:#8FB89A; --gold:#C7A45E;
+      --core-bg:#21331F; --core-ink:#EAF1E6; --core-muted:#A7BFA4; --core-line:rgba(234,241,230,.15);
+      --platino:#C7A45E; --core-gold:#D8B877;
+    }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);line-height:1.5;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1120px;margin:0 auto;padding:clamp(20px,4vw,56px)}
+  body:not(.unlocked) .wrap{display:none}
+
+  #gate{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:var(--bg);padding:24px}
+  #gate form{max-width:360px;width:100%;text-align:center;display:flex;flex-direction:column;gap:14px}
+  #gate h1{font-family:var(--font-display);font-size:1.5rem;margin:0;color:var(--ink)}
+  #gate p{margin:0;color:var(--muted);font-size:.9rem}
+  #gate input{padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font-size:1rem;font-family:var(--font-body)}
+  #gate input:focus{outline:2px solid var(--accent);outline-offset:1px}
+  #gate button{padding:12px 14px;border:0;border-radius:10px;background:var(--core-bg);color:var(--core-ink);font-weight:650;font-size:.95rem;cursor:pointer;font-family:var(--font-body)}
+  #gateErr{color:#b23b3b}
+
+  .masthead{margin-bottom:clamp(28px,4vw,44px);max-width:760px}
+  .eyebrow{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin:0 0 12px;font-weight:600}
+  .masthead h1{font-family:var(--font-display);font-weight:600;font-size:clamp(1.9rem,4vw,2.7rem);line-height:1.08;margin:0 0 10px;text-wrap:balance;letter-spacing:-.01em}
+  .masthead p{margin:0;color:var(--muted);font-size:.95rem;max-width:62ch}
+
+  .tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:start}
+  @media (max-width:900px){.tiers{grid-template-columns:1fr;max-width:520px;margin:0 auto}}
+
+  .tier{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:26px 22px;display:flex;flex-direction:column;gap:2px;position:relative}
+  .tier--core{background:var(--core-bg);border-color:transparent;color:var(--core-ink);box-shadow:0 18px 40px -22px rgba(0,0,0,.5)}
+  .tier--platino{border-color:color-mix(in srgb,var(--platino) 45%,var(--line))}
+
+  .ribbon{position:absolute;top:-11px;left:22px;background:var(--gold);color:#fff;font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;padding:5px 11px;border-radius:20px}
+
+  .tier__kind{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--muted);margin:0 0 8px;line-height:1.4}
+  .tier--core .tier__kind{color:var(--core-muted)}
+  .tier--platino .tier__kind{color:var(--platino)}
+
+  .tier__name{font-family:var(--font-display);font-size:1.42rem;line-height:1.12;margin:0 0 4px;font-weight:600;text-wrap:balance}
+  .tier__pitch{font-family:var(--font-display);font-style:italic;font-size:1.02rem;color:var(--accent);margin:0 0 16px}
+  .tier--core .tier__pitch{color:var(--core-ink)}
+  .tier--platino .tier__pitch{color:var(--platino)}
+
+  .price{display:flex;align-items:baseline;gap:6px;margin:0 0 4px}
+  .price b{font-family:var(--font-display);font-size:1.9rem;font-weight:600;font-variant-numeric:tabular-nums}
+  .price span{font-size:.85rem;color:var(--muted)}
+  .tier--core .price span{color:var(--core-muted)}
+  .price--tbd b{font-size:1.25rem;color:var(--muted);font-style:italic}
+
+  .rule{height:1px;background:var(--line);margin:18px 0}
+  .tier--core .rule{background:var(--core-line)}
+  .tier--platino .rule{background:color-mix(in srgb,var(--platino) 30%,var(--line))}
+
+  .lead{font-size:.82rem;font-weight:600;letter-spacing:.02em;color:var(--muted);text-transform:uppercase;margin:0 0 14px;line-height:1.4}
+  .tier--core .lead{color:var(--core-muted)}
+
+  .bonuses{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:15px}
+  .bonus__name{font-weight:650;font-size:.95rem;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .plus{color:var(--gold);font-weight:800}
+  .tier--core .plus{color:var(--core-gold)}
+  .bonus__desc{margin:3px 0 0;font-size:.85rem;color:var(--muted);line-height:1.45}
+  .tier--core .bonus__desc{color:var(--core-muted)}
+
+  .subs{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:3px}
+  .subs li{position:relative;padding-left:16px;font-size:.86rem;color:var(--muted)}
+  .subs li::before{content:"—";position:absolute;left:0;top:-1px;color:var(--accent);opacity:.6}
+  .tier--core .subs li{color:var(--core-muted)}
+  .tier--core .subs li::before{color:var(--core-gold);opacity:.85}
+
+  .val{margin:5px 0 0;font-size:.78rem;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+  .tier--core .val{color:var(--core-gold)}
+  .val .ex{font-weight:600;font-size:.6rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-left:5px}
+  .tier--core .val .ex{color:var(--core-muted)}
+
+  .chip{font-size:.6rem;letter-spacing:.09em;text-transform:uppercase;font-weight:700;padding:2px 7px;border-radius:20px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+  .tier--core .chip{border-color:var(--core-line);color:var(--core-muted)}
+  .chip--val{border-color:color-mix(in srgb,var(--gold) 55%,transparent);color:var(--gold)}
+  .tier--core .chip--val{border-color:color-mix(in srgb,var(--core-gold) 55%,transparent);color:var(--core-gold)}
+  .chip--name{font-size:.56rem;opacity:.85}
+  .chip--incl{border-color:color-mix(in srgb,var(--core-gold) 45%,transparent);color:var(--core-gold)}
+
+  .timer{display:inline-flex;align-items:center;gap:5px;font-size:.66rem;font-weight:700;letter-spacing:.04em;padding:2px 8px;border-radius:20px;border:1px solid color-mix(in srgb,var(--core-gold) 50%,transparent);color:var(--core-gold);font-variant-numeric:tabular-nums}
+
+  .stacktotal{margin-top:18px;padding:14px 16px;border-radius:11px;background:color-mix(in srgb,var(--core-gold) 15%,transparent);border:1px solid color-mix(in srgb,var(--core-gold) 32%,transparent);display:flex;flex-direction:column;gap:6px}
+  .stacktotal .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+  .stacktotal .lbl{font-size:.74rem;text-transform:uppercase;letter-spacing:.09em;color:var(--core-muted)}
+  .stacktotal .amt{font-family:var(--font-display);font-size:1.05rem;font-weight:600;color:var(--core-ink);font-variant-numeric:tabular-nums}
+  .stacktotal .amt s{color:var(--core-muted);font-weight:400}
+  .stacktotal .pay .amt{color:var(--core-gold)}
+
+  .note{margin-top:16px;font-size:.78rem;color:var(--muted);line-height:1.45}
+  .tier--core .note{color:var(--core-muted)}
+  .warn{color:var(--gold);font-weight:600}
+
+  .legend{margin-top:34px;padding-top:20px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px 22px;font-size:.8rem;color:var(--muted)}
+  .legend b{color:var(--ink);font-weight:650}
+  .footcap{margin-top:16px;font-size:.8rem;color:var(--muted);max-width:74ch;line-height:1.5}
+</style>
+</head>
+<body>
+
+<div id="gate">
+  <form id="gateForm" autocomplete="off">
+    <h1>Anteprima riservata</h1>
+    <p>Inserisci la password per vedere la pagina.</p>
+    <input type="password" id="gatePw" aria-label="Password">
+    <button type="submit">Entra</button>
+    <p id="gateErr" role="alert" hidden>Password errata, riprova.</p>
+  </form>
+</div>
+
+<div class="wrap">
+  <header class="masthead">
+    <p class="eyebrow">Anteprima offerta · versione di lavoro · nomi e valori d'esempio</p>
+    <h1>Il Percorso «Mai Più da Zero»</h1>
+    <p>Le tre edizioni a confronto. Stessa pratica di fondo per tutte; ciò che cambia salendo è quanto ti impegni — e quanto sei premiata per farlo. I valori € sono <strong>esempi</strong>, ancora da definire.</p>
+  </header>
+
+  <div class="tiers">
+
+    <!-- BASE -->
+    <section class="tier tier--base">
+      <p class="tier__kind">Edizione Bimestrale</p>
+      <h2 class="tier__name">Base</h2>
+      <p class="tier__pitch">«Provo un ciclo.»</p>
+      <div class="price"><b>~97€</b><span>/ 2 mesi</span></div>
+      <div class="rule"></div>
+      <p class="lead">Cosa include</p>
+      <ul class="bonuses">
+        <li class="bonus">
+          <div class="bonus__name">2 mesi di Rituale — Corpo &amp; Viso</div>
+          <ul class="subs">
+            <li>Sessioni da 5, 10 o 15 minuti</li>
+            <li>3 Livelli di Difficoltà</li>
+          </ul>
+          <p class="bonus__desc">Ogni giorno sai cosa fare, senza scegliere video a caso.</p>
+        </li>
+        <li class="bonus">
+          <div class="bonus__name">Il Salottino degli Specialisti</div>
+          <p class="bonus__desc">Gli incontri con i medici del ciclo, dentro la piattaforma.</p>
+        </li>
+        <li class="bonus">
+          <div class="bonus__name">Gli Approfondimenti con Martina</div>
+          <p class="bonus__desc">I contenuti di approfondimento firmati da Martina, oltre alla pratica quotidiana.</p>
+        </li>
+      </ul>
+      <p class="note">Nessun bonus in più: gli strumenti e i vantaggi arrivano con l'Edizione Annuale. Paghi ogni 2 mesi, nessun vincolo.</p>
+    </section>
+
+    <!-- CORE -->
+    <section class="tier tier--core">
+      <span class="ribbon">Il consigliato</span>
+      <p class="tier__kind">Edizione Annuale · «Pronta a Partire in Sicurezza»</p>
+      <h2 class="tier__name">Core</h2>
+      <p class="tier__pitch">«Divento una che non ricomincia più da zero.»</p>
+      <div class="price"><b>~497€</b><span>/ anno</span></div>
+      <div class="rule"></div>
+      <p class="lead">Tutto il Base, esteso ai 6 cicli · più i bonus</p>
+      <ul class="bonuses">
+        <li class="bonus">
+          <div class="bonus__name">Tutto il Base, per i 6 cicli dell'anno <span class="chip chip--incl">incluso ×6</span></div>
+          <p class="bonus__desc">Rituale, Salottino degli Specialisti e Approfondimenti con Martina — per l'anno intero, non solo due mesi.</p>
+          <p class="val">Valore ~340€ <span class="ex">esempio</span></p>
+        </li>
+        <li class="bonus">
+          <div class="bonus__name"><span class="plus">+</span> Gli Strumenti dei Rituali <span class="chip chip--name">nome provv.</span></div>
+          <p class="bonus__desc">Tutto l'occorrente in una lista pronta all'acquisto con un clic: niente «sarà quello giusto?», niente ricerche.</p>
+          <p class="val">Valore ~40€ <span class="ex">esempio</span></p>
+        </li>
+        <li class="bonus">
+          <div class="bonus__name"><span class="plus">+</span> La Mappa dell'Anno</div>
+          <p class="bonus__desc">La mappa digitale dei 6 cicli: sai sempre dove sei e cosa viene dopo.</p>
+          <p class="val">Valore ~50€ <span class="ex">esempio</span></p>
+        </li>
+        <li class="bonus">
+          <div class="bonus__name"><span class="plus">+</span> Una Guida degli Specialisti, a ogni ciclo</div>
+          <p class="bonus__desc">Ogni ciclo ricevi un nuovo materiale firmato da un medico, da tenere (ebook o guida): c'è sempre qualcosa di nuovo che arriva.</p>
+          <p class="val">Valore ~120€ <span class="ex">esempio</span></p>
+        </li>
+        <li class="bonus">
+          <div class="bonus__name"><span class="plus">+</span> Il tuo grafico dei progressi</div>
+          <p class="bonus__desc">Un test all'inizio e ri-misure nel tempo: vedi il tuo prima/dopo e qual è il prossimo passo.</p>
+          <p class="val">Valore ~50€ <span class="ex">esempio</span></p>
+        </li>
+        <li class="bonus">
+          <div class="bonus__name"><span class="plus">+</span> La Biblioteca dei Salottini <span class="chip chip--name">nome provv.</span></div>
+          <p class="bonus__desc">Tutti gli incontri con i dottori raccolti in un posto, da consultare quando vuoi.</p>
+          <p class="val">Valore ~60€ <span class="ex">esempio</span></p>
+        </li>
+        <li class="bonus">
+          <div class="bonus__name"><span class="plus">+</span> Partenza Insieme <span class="timer"><span aria-hidden="true">⏱</span> <b id="pi-clock">6g 23:59:58</b></span></div>
+          <p class="bonus__desc">Se entri entro la finestra parti in diretta con Martina e le altre: non cominci da sola. <em>(timer d'esempio, ~1 settimana)</em></p>
+          <p class="val">Valore ~40€ <span class="ex">esempio</span></p>
+        </li>
+        <li class="bonus">
+          <div class="bonus__name"><span class="plus">+</span> Garanzia 90 giorni <span class="chip chip--val">candidato</span></div>
+          <p class="bonus__desc">Provi tre mesi; se non senti un cambiamento, ti rimborso — senza domande.</p>
+        </li>
+      </ul>
+      <div class="stacktotal">
+        <div class="row"><span class="lbl">Valore totale</span><span class="amt">~700€ <span class="ex">esempio</span></span></div>
+        <div class="row pay"><span class="lbl">Tu paghi</span><span class="amt">~497€ <s>700€</s></span></div>
+      </div>
+      <p class="note">In valutazione: template e tracker dei rituali, una challenge di 28 giorni d'ingresso.</p>
+    </section>
+
+    <!-- PLATINO -->
+    <section class="tier tier--platino">
+      <p class="tier__kind">Edizione Annuale Platino</p>
+      <h2 class="tier__name">Platino</h2>
+      <p class="tier__pitch">«Dal vivo e su di me.»</p>
+      <div class="price price--tbd"><b>da definire</b></div>
+      <div class="rule"></div>
+      <p class="lead">Tutto il Core · più il dal vivo</p>
+      <ul class="bonuses">
+        <li class="bonus">
+          <div class="bonus__name">Tutto ciò che c'è nel Core <span class="chip">incluso</span></div>
+          <p class="bonus__desc">L'intero pacchetto dell'Annuale, bonus compresi.</p>
+        </li>
+        <li class="bonus">
+          <div class="bonus__name"><span class="plus" style="color:var(--platino)">+</span> Diretta bimestrale con Martina <span class="chip chip--val">da validare</span></div>
+          <p class="bonus__desc">Fai i nuovi esercizi del ciclo in diretta con lei, e le porti le tue domande.</p>
+        </li>
+      </ul>
+      <p class="note"><span class="warn">In lavorazione</span> — questo gradino è ancora da completare con un elemento in più.</p>
+    </section>
+
+  </div>
+
+  <div class="legend">
+    <span><b>Value stacking:</b> ogni voce ha un valore; la somma supera il prezzo, restando credibile.</span>
+    <span><span class="chip chip--val" style="vertical-align:middle">candidato / da validare</span> = ancora da confermare insieme.</span>
+  </div>
+  <p class="footcap">Anteprima di lavoro: nomi e valori € sono provvisori, il Platino è ancora in costruzione. Serve a vedere insieme la forma dell'offerta.</p>
+</div>
+
+<script>
+  (function(){
+    var KEY='mpas-preview-ok';
+    function unlock(){document.body.classList.add('unlocked');var g=document.getElementById('gate');if(g)g.parentNode.removeChild(g);startClock();}
+    var started=false;
+    function startClock(){
+      if(started)return;started=true;
+      var el=document.getElementById('pi-clock');if(!el)return;
+      var target=Date.now()+7*24*3600*1000-62*1000;
+      function p(n){return (n<10?'0':'')+n;}
+      function tick(){
+        var d=target-Date.now();if(d<0)d=0;
+        var days=Math.floor(d/86400000),h=Math.floor(d%86400000/3600000),m=Math.floor(d%3600000/60000),s=Math.floor(d%60000/1000);
+        el.textContent=days+'g '+p(h)+':'+p(m)+':'+p(s);
+        setTimeout(tick,1000);
+      }
+      tick();
+    }
+    try{if(sessionStorage.getItem(KEY)==='1'){unlock();return;}}catch(e){}
+    var f=document.getElementById('gateForm');
+    f.addEventListener('submit',function(e){
+      e.preventDefault();
+      if(document.getElementById('gatePw').value==='Minima05'){
+        try{sessionStorage.setItem(KEY,'1');}catch(e){}
+        unlock();
+      }else{
+        document.getElementById('gateErr').hidden=false;
+      }
+    });
+    document.getElementById('gatePw').focus();
+  })();
+</script>
+</body>
+</html>
